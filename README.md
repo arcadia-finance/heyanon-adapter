@@ -4,40 +4,71 @@
 
 Deploy and manage concentrated liquidity positions on Uniswap and Aerodrome with automated rebalancing, compounding, and yield optimization.
 
-## Tools
+- **Website**: https://arcadia.finance
+- **Docs**: https://docs.arcadia.finance
+- **Supported chains**: Base (8453)
 
-**Getters** (read-only):
-- `getWalletAccounts` - List Arcadia accounts owned by a wallet
-- `getAccountInfo` - Account health factor, collateral, debt, positions
-- `getPoolList` - Lending pools with APY, utilization, TVL
-- `getStrategyList` - Featured LP strategies with APY
+## Common Tasks
 
-**Actions** (transactions):
-- `createAccount` - Create margin or spot account
-- `deposit` / `withdraw` - Move tokens in/out of account
-- `borrow` / `repay` - Borrow from or repay to lending pools
-- `approve` - Approve token spending
-- `addLiquidity` - Open LP position (deposit + swap + mint, optional leverage)
-- `close` - Close position (burn LP + swap + repay debt)
-- `swap` - Swap tokens within account
-- `deleverage` - Sell collateral to repay debt
-- `removeLiquidity` - Partially decrease LP position liquidity
-- `stake` - Stake, unstake, or claim rewards for LP positions
-- `setAssetManagers` - Enable/disable automations (rebalancer, compounder, yield claimer)
+### 1. Account Management
+
+- "Create a new Arcadia margin account on Base"
+- "Show all my Arcadia accounts"
+- "What is the health factor of my Arcadia account?"
+- "Show the positions and collateral in my Arcadia account"
+
+### 2. Deposits and Withdrawals
+
+- "Deposit 1000 USDC into my Arcadia account"
+- "Withdraw 0.5 WETH from my Arcadia account"
+- "Approve USDC for my Arcadia account"
+
+### 3. Lending
+
+- "Show available lending pools on Arcadia"
+- "What is the APY for the USDC lending pool?"
+- "Borrow 500 USDC from the USDC pool against my account"
+- "Repay 500 USDC to the lending pool"
+
+### 4. Liquidity Positions
+
+- "Show featured LP strategies on Arcadia"
+- "Open a WETH/USDC LP position with 1000 USDC"
+- "Open a 2x leveraged WETH/AERO position with 0.5 WETH"
+- "Close my LP position and receive everything in USDC"
+- "Remove half the liquidity from my LP position"
+- "Swap WETH to USDC inside my Arcadia account"
+
+### 5. Automations
+
+- "Enable the rebalancer on my Slipstream LP position"
+- "Enable the compounder to auto-compound my LP fees"
+- "Set up yield claiming with CowSwap to sell AERO rewards for USDC"
+- "Enable the Merkl operator to claim incentive rewards"
+- "Stake my LP position for AERO rewards"
+- "Claim staking rewards for my position"
+
+### 6. Portfolio Overview
+
+- "Show my account value history over the last 30 days"
+- "What is the PnL on my Arcadia account?"
+- "Show the points leaderboard"
+- "How many Arcadia points do I have?"
+- "What are the current prices of WETH and USDC?"
 
 ## Development
 
 ```bash
 yarn install
 yarn build          # tsup (CJS + ESM + DTS)
-yarn test           # vitest
+yarn test           # vitest (45 tests)
 yarn format:check   # prettier
 yarn tsc --noEmit   # type check
 ```
 
 ## Submission
 
-This adapter is submitted as a PR to [RealWagmi/anon-integration-guide](https://github.com/RealWagmi/anon-integration-guide) under `projects/arcadia/`.
+Submitted as PR to [RealWagmi/anon-integration-guide](https://github.com/RealWagmi/anon-integration-guide) under `projects/arcadia/`.
 
 ## License
 
