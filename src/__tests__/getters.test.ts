@@ -103,8 +103,8 @@ describe('getAccountInfo', () => {
 describe('getPoolList', () => {
     it('returns pool data', async () => {
         mockedApiGet.mockResolvedValueOnce([
-            { pool_address: '0xpool1', asset_symbol: 'USDC', supply_apy: 0.045, utilization: 0.72, tvl: '$5.2M' },
-            { pool_address: '0xpool2', asset_symbol: 'WETH', supply_apy: 0.032, utilization: 0.55, tvl: '$8.1M' },
+            { name: 'USDC', address: '0xpool1', apy: 0.045, utilisation: 0.72, total_realised_liquidity_usd: 5200000 },
+            { name: 'WETH', address: '0xpool2', apy: 0.032, utilisation: 0.55, total_realised_liquidity_usd: 8100000 },
         ]);
 
         const result = await getPoolList({ chainName: 'base' }, createMockOptions());
@@ -119,20 +119,20 @@ describe('getStrategyList', () => {
     it('returns strategy data', async () => {
         mockedApiGet.mockResolvedValueOnce([
             {
-                strategy_id: 42,
-                name: 'USDC/WETH',
+                id: 42,
+                display_name: 'sCL200-USDC-WETH',
                 apy: 0.152,
-                tvl: '$1.2M',
-                dex_protocol: 'slipstream',
-                token0_symbol: 'USDC',
-                token1_symbol: 'WETH',
+                protocol: 'slipstream',
+                numeraire: 'usdc',
+                leverage: 3,
+                is_spot: false,
             },
         ]);
 
         const result = await getStrategyList({ chainName: 'base' }, createMockOptions());
         expect(result.success).toBe(true);
         expect(result.data).toContain('#42');
-        expect(result.data).toContain('USDC/WETH');
+        expect(result.data).toContain('sCL200-USDC-WETH');
         expect(result.data).toContain('15.20%');
     });
 });

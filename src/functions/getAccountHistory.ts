@@ -8,9 +8,9 @@ interface Props {
     days?: number;
 }
 
-interface HistoricValue {
-    timestamp: number;
-    value: string;
+interface HistoricResponse {
+    values: Record<string, number>;
+    value_now: { timestamp: number; usd_value: number };
 }
 
 export async function getAccountHistory({ chainName, accountAddress, days }: Props, _options: FunctionOptions): Promise<FunctionReturn> {
@@ -25,21 +25,27 @@ export async function getAccountHistory({ chainName, accountAddress, days }: Pro
     const end = Math.floor(Date.now() / 1000);
     const start = end - numDays * 86400;
 
-    const data = await apiGet<HistoricValue[]>('/accounts/historic_account_values', {
+    const data = await apiGet<HistoricResponse>('/accounts/historic_account_values', {
         chain_id: chainId,
         account_address: accountAddress,
         start,
         end,
     });
 
-    if (!data || data.length === 0) {
+    const entries = Object.entries(data.values ?? {}).sort(([a], [b]) => Number(a) - Number(b));
+
+    if (entries.length === 0) {
         return toResult(`No history found for account ${accountAddress} over the last ${numDays} days.`);
     }
 
-    const lines = data.slice(-10).map((d) => {
-        const date = new Date(d.timestamp * 1000).toISOString().slice(0, 10);
-        return `  ${date}: $${d.value}`;
+    const lines = entries.slice(-10).map(([ts, val]) => {
+        const date = new Date(Number(ts) * 1000).toISOString().slice(0, 10);
+        return `  ${date}: $${Number(val).toFixed(2)}`;
     });
+
+    if (data.value_now) {
+        lines.push(`  Now: $${Number(data.value_now.usd_value).toFixed(2)}`);
+    }
 
     return toResult(`Account ${accountAddress} value history (last ${numDays} days, showing up to 10 points):\n${lines.join('\n')}`);
 }

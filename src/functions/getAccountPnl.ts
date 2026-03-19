@@ -7,17 +7,6 @@ interface Props {
     accountAddress: string;
 }
 
-interface PnlData {
-    total_pnl: string;
-    cost_basis: string;
-    current_value: string;
-}
-
-interface YieldData {
-    total_yield: string;
-    yield_breakdown: Array<{ source: string; amount: string }>;
-}
-
 export async function getAccountPnl({ chainName, accountAddress }: Props, _options: FunctionOptions): Promise<FunctionReturn> {
     const chainId = resolveChain(chainName);
     if (!chainId) {
@@ -28,24 +17,16 @@ export async function getAccountPnl({ chainName, accountAddress }: Props, _optio
 
     const params = { chain_id: chainId, account_address: accountAddress };
 
-    const [pnl, yieldData] = await Promise.all([apiGet<PnlData>('/accounts/pnl_cost_basis', params), apiGet<YieldData>('/accounts/yield_earned', params)]);
+    const [pnl, yieldData] = await Promise.all([apiGet<unknown>('/accounts/pnl_cost_basis', params), apiGet<unknown>('/accounts/yield_earned', params)]);
 
     const lines: string[] = [`Account: ${accountAddress}`];
 
     if (pnl) {
-        lines.push(`Cost Basis: $${pnl.cost_basis}`);
-        lines.push(`Current Value: $${pnl.current_value}`);
-        lines.push(`Total PnL: $${pnl.total_pnl}`);
+        lines.push(`PnL: ${JSON.stringify(pnl)}`);
     }
 
     if (yieldData) {
-        lines.push(`Total Yield Earned: $${yieldData.total_yield}`);
-        if (yieldData.yield_breakdown && yieldData.yield_breakdown.length > 0) {
-            lines.push('Yield Breakdown:');
-            for (const y of yieldData.yield_breakdown) {
-                lines.push(`  - ${y.source}: $${y.amount}`);
-            }
-        }
+        lines.push(`Yield: ${JSON.stringify(yieldData)}`);
     }
 
     return toResult(lines.join('\n'));

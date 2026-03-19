@@ -7,13 +7,6 @@ interface Props {
     accountAddress: string;
 }
 
-interface Recommendation {
-    strategy_id: number;
-    name: string;
-    apy: number;
-    reasoning: string;
-}
-
 export async function getStrategyRecommendation({ chainName, accountAddress }: Props, _options: FunctionOptions): Promise<FunctionReturn> {
     const chainId = resolveChain(chainName);
     if (!chainId) {
@@ -22,15 +15,10 @@ export async function getStrategyRecommendation({ chainName, accountAddress }: P
 
     if (!accountAddress) return toResult('accountAddress is required', true);
 
-    const data = await apiGet<Recommendation>('/recommendation', {
+    const data = await apiGet<unknown>('/recommendation', {
         chain_id: chainId,
         account: accountAddress,
     });
 
-    return toResult(
-        `Recommended Strategy for ${accountAddress}:\n` +
-            `Strategy #${data.strategy_id}: ${data.name}\n` +
-            `APY: ${(data.apy * 100).toFixed(2)}%\n` +
-            `Reasoning: ${data.reasoning}`,
-    );
+    return toResult(`Recommendation for ${accountAddress}:\n${JSON.stringify(data, null, 2)}`);
 }

@@ -7,12 +7,6 @@ interface Props {
     assets: string[];
 }
 
-interface AssetPrice {
-    address: string;
-    symbol: string;
-    price: string;
-}
-
 export async function getAssetPrices({ chainName, assets }: Props, _options: FunctionOptions): Promise<FunctionReturn> {
     const chainId = resolveChain(chainName);
     if (!chainId) {
@@ -22,12 +16,13 @@ export async function getAssetPrices({ chainName, assets }: Props, _options: Fun
     if (!assets || assets.length === 0) return toResult('At least one asset address is required', true);
 
     const queryParts = assets.map((a) => `assets=${encodeURIComponent(a)}`).join('&');
-    const data = await apiGet<AssetPrice[]>(`/assets/prices?chain_id=${chainId}&${queryParts}`);
+    const data = await apiGet<Record<string, number>>(`/assets/prices?chain_id=${chainId}&${queryParts}`);
 
-    if (!data || data.length === 0) {
+    const entries = Object.entries(data);
+    if (entries.length === 0) {
         return toResult('No price data found for the requested assets.');
     }
 
-    const lines = data.map((p) => `  ${p.symbol || p.address}: $${p.price}`);
+    const lines = entries.map(([address, price]) => `  ${address}: $${price}`);
     return toResult(`Asset prices on ${chainName}:\n${lines.join('\n')}`);
 }

@@ -8,17 +8,11 @@ interface Props {
 }
 
 interface StrategyInfo {
-    strategy_id: number;
-    name: string;
-    apy: number;
-    tvl: string;
-    dex_protocol: string;
-    token0_symbol: string;
-    token1_symbol: string;
     pool_address: string;
-    fee_tier: number;
-    tick_lower: number;
-    tick_upper: number;
+    sqrt_ratio_x96: string;
+    current_tick: number;
+    current_tick_float: number;
+    ranges: Record<string, unknown>;
 }
 
 export async function getStrategyInfo({ chainName, strategyId }: Props, _options: FunctionOptions): Promise<FunctionReturn> {
@@ -29,14 +23,11 @@ export async function getStrategyInfo({ chainName, strategyId }: Props, _options
 
     const data = await apiGet<StrategyInfo>(`/strategies/${strategyId}/info`, { chain_id: chainId });
 
-    return toResult(
-        `Strategy #${data.strategy_id}: ${data.name}\n` +
-            `Pair: ${data.token0_symbol}/${data.token1_symbol}\n` +
-            `DEX: ${data.dex_protocol}\n` +
-            `APY: ${(data.apy * 100).toFixed(2)}%\n` +
-            `TVL: ${data.tvl}\n` +
-            `Pool: ${data.pool_address}\n` +
-            `Fee Tier: ${data.fee_tier}\n` +
-            `Range: [${data.tick_lower}, ${data.tick_upper}]`,
-    );
+    const lines = [`Strategy #${strategyId} Info:`, `Pool: ${data.pool_address}`, `Current Tick: ${data.current_tick_float}`];
+
+    if (data.ranges) {
+        lines.push(`Ranges: ${JSON.stringify(data.ranges)}`);
+    }
+
+    return toResult(lines.join('\n'));
 }

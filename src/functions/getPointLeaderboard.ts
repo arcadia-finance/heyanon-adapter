@@ -7,9 +7,10 @@ interface Props {
 }
 
 interface LeaderboardEntry {
-    rank: number;
-    wallet_address: string;
+    user_address: string;
     total_points: number;
+    amount_referred: number;
+    points_referred: number;
 }
 
 export async function getPointLeaderboard({ chainName }: Props, _options: FunctionOptions): Promise<FunctionReturn> {
@@ -25,7 +26,7 @@ export async function getPointLeaderboard({ chainName }: Props, _options: Functi
     }
 
     const top = data.slice(0, 20);
-    const lines = top.map((e) => `  #${e.rank} ${e.wallet_address}: ${e.total_points} pts`);
+    const lines = top.map((e, i) => `  #${i + 1} ${e.user_address}: ${e.total_points} pts`);
 
     return toResult(`Arcadia Points Leaderboard (top ${top.length}):\n${lines.join('\n')}`);
 }
