@@ -58,9 +58,10 @@ describe('Adapter structure', () => {
         }
     });
 
-    it('all tools include chainName as a required parameter', () => {
+    it('all tools include chainName as a required parameter (except parameterless tools)', () => {
         for (const tool of adapter.tools) {
             const params = tool.function.parameters;
+            if (Object.keys(params.properties).length === 0) continue;
             expect(params.properties).toHaveProperty('chainName');
             expect(params.required).toContain('chainName');
         }
@@ -85,6 +86,7 @@ describe('Adapter structure', () => {
             'getAssetPrices',
             'getPointLeaderboard',
             'getGuides',
+            'getProtocolDescription',
         ];
         for (const getter of getters) {
             expect(adapter.executableFunctions).not.toContain(getter);
@@ -106,9 +108,9 @@ describe('Adapter structure', () => {
         }
     });
 
-    it('has exactly 37 tools and 37 functions', () => {
-        expect(adapter.tools.length).toBe(37);
-        expect(Object.keys(adapter.functions).length).toBe(37);
+    it('has exactly 38 tools and 38 functions', () => {
+        expect(adapter.tools.length).toBe(38);
+        expect(Object.keys(adapter.functions).length).toBe(38);
     });
 
     it('description does not contain em dashes', () => {

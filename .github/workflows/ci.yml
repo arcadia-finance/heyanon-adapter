@@ -1,23 +1,23 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
 
 jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: corepack enable
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: yarn
-      - run: yarn install --immutable
-      - run: yarn tsc --noEmit
-      - run: yarn prettier --check "src/**/*.ts"
-      - run: yarn vitest run
-      - run: yarn tsup
+    check:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - run: corepack enable
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: yarn
+            - run: yarn install --immutable
+            - run: yarn tsc --noEmit
+            - run: yarn prettier --check "src/**/*.ts"
+            - run: yarn vitest run
+            - run: yarn tsup

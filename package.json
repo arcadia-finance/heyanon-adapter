@@ -7,27 +7,32 @@
     },
     "main": "./dist/index.js",
     "module": "./dist/index.mjs",
-    "types": "./dist/index.d.ts",
+    "typings": "./dist/index.d.ts",
+    "publishConfig": {
+        "access": "public"
+    },
     "files": [
         "dist"
     ],
     "scripts": {
+        "start": "tsup --watch",
         "dev": "tsup --watch",
         "build": "tsup",
         "test": "vitest run",
+        "lint": "prettier --check .",
+        "prepare": "yarn build",
         "format": "prettier --write .",
         "format:check": "prettier --check ."
     },
     "devDependencies": {
-        "@heyanon/sdk": "2.3.1",
         "prettier": "latest",
         "tsup": "^8.0.0",
         "typescript": "5.7.3",
         "vitest": "2.1.8"
     },
     "dependencies": {
+        "@heyanon/sdk": "2.3.1",
         "axios": "^1.7.0",
         "viem": "^2.0.0"
-    },
-    "packageManager": "yarn@4.13.0"
+    }
 }
