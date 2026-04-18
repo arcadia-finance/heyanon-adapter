@@ -588,7 +588,7 @@ export const tools = [
                     chainName: { type: 'string', enum: chainEnum, description: 'Chain name' },
                     dexProtocol: {
                         type: 'string',
-                        enum: ['slipstream', 'slipstream_v2', 'staked_slipstream', 'staked_slipstream_v2', 'uniV3', 'uniV4'],
+                        enum: ['slipstream', 'slipstream_v2', 'slipstream_v3', 'staked_slipstream', 'staked_slipstream_v2', 'staked_slipstream_v3', 'uniV3', 'uniV4'],
                         description: 'DEX protocol of the LP position',
                     },
                     enabled: { type: 'boolean', description: 'True to enable, false to disable. Default true.' },
@@ -610,7 +610,7 @@ export const tools = [
                     chainName: { type: 'string', enum: chainEnum, description: 'Chain name' },
                     dexProtocol: {
                         type: 'string',
-                        enum: ['slipstream', 'slipstream_v2', 'staked_slipstream', 'staked_slipstream_v2', 'uniV3', 'uniV4'],
+                        enum: ['slipstream', 'slipstream_v2', 'slipstream_v3', 'staked_slipstream', 'staked_slipstream_v2', 'staked_slipstream_v3', 'uniV3', 'uniV4'],
                         description: 'DEX protocol of the LP position',
                     },
                     enabled: { type: 'boolean', description: 'True to enable, false to disable. Default true.' },
@@ -633,7 +633,7 @@ export const tools = [
                     chainName: { type: 'string', enum: chainEnum, description: 'Chain name' },
                     dexProtocol: {
                         type: 'string',
-                        enum: ['slipstream', 'slipstream_v2', 'staked_slipstream', 'staked_slipstream_v2', 'uniV3', 'uniV4'],
+                        enum: ['slipstream', 'slipstream_v2', 'slipstream_v3', 'staked_slipstream', 'staked_slipstream_v2', 'staked_slipstream_v3', 'uniV3', 'uniV4'],
                         description: 'DEX protocol of the LP position',
                     },
                     sellTokens: {
@@ -661,7 +661,7 @@ export const tools = [
                     chainName: { type: 'string', enum: chainEnum, description: 'Chain name' },
                     dexProtocol: {
                         type: 'string',
-                        enum: ['slipstream', 'slipstream_v2', 'staked_slipstream', 'staked_slipstream_v2', 'uniV3', 'uniV4'],
+                        enum: ['slipstream', 'slipstream_v2', 'slipstream_v3', 'staked_slipstream', 'staked_slipstream_v2', 'staked_slipstream_v3', 'uniV3', 'uniV4'],
                         description: 'DEX protocol of the LP position',
                     },
                     feeRecipient: { type: 'string', description: 'Address to receive claimed fees' },
@@ -685,7 +685,7 @@ export const tools = [
                     chainName: { type: 'string', enum: chainEnum, description: 'Chain name' },
                     dexProtocol: {
                         type: 'string',
-                        enum: ['slipstream', 'slipstream_v2', 'staked_slipstream', 'staked_slipstream_v2', 'uniV3', 'uniV4'],
+                        enum: ['slipstream', 'slipstream_v2', 'slipstream_v3', 'staked_slipstream', 'staked_slipstream_v2', 'staked_slipstream_v3', 'uniV3', 'uniV4'],
                         description: 'DEX protocol of the LP position',
                     },
                     sellTokens: {
